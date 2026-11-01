@@ -3,6 +3,7 @@ import Board from '@components/Board';
 import Input from '@/shared/ui/Input/Input';
 import { fetchTasks } from '@/api/task';
 import { useStore } from '@/store/useStore';
+import type { LoadState, Task } from '../types';
 
 function BoardPage() {
   const [columns] = useState([
@@ -11,8 +12,7 @@ function BoardPage() {
     { id: 'done', title: 'Выполненные' },
   ]);
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [loadState, setLoadState] = useState<LoadState<Task[]>>({ status: 'loading' });
   
   const setTasks = useStore((state) => state.setTasks);
   const tasks = useStore((state) => state.tasks);
@@ -23,15 +23,15 @@ function BoardPage() {
   const setSelectedColumn = useStore((state) => state.setSelectedColumn);
 
   const loadTasks = async () => {
-    setIsLoading(true);
-    setError(null);
+    setLoadState({ status: 'loading' });
+
     try {
       const fetchedTasks = await fetchTasks();
       setTasks(fetchedTasks);
+      setLoadState({ status: 'success', data: fetchedTasks });
     } catch (error) {
-      setError('Не удалось загрузить задачи. Проверьте интернет.');
-    } finally {
-      setIsLoading(false);
+      const message = error instanceof Error ? error.message : 'Неизвестная ошибка';
+      setLoadState({ status: 'error', message });
     }
   };
 
@@ -61,16 +61,16 @@ function BoardPage() {
       </div>
 
       <div style={{ margin: '20px', textAlign: 'center' }}>
-        <button onClick={loadTasks} disabled={isLoading}>
-          {isLoading ? 'Загрузка...' : 'Обновить задачи'}
+        <button onClick={loadTasks} disabled={loadState.status === 'loading'}>
+          {loadState.status === 'loading' ? 'Загрузка...' : 'Обновить задачи'}
         </button>
       </div>
 
-      {error && (
-        <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>
+      {loadState.status === 'error' && (
+        <p style={{ color: 'red', textAlign: 'center' }}>{loadState.message}</p>
       )}
 
-      {!error && <Board columns={columns} />}
+      {loadState.status !== 'error' && <Board columns={columns} />}
     </div>
   );
 }

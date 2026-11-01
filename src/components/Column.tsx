@@ -1,8 +1,8 @@
-import type { Task } from '../types';
+import type { TaskPreview } from '../types';
 
 interface ColumnProps {
   title: string;
-  tasks: Task[];
+  tasks: TaskPreview[];
   search: string;
 }
 

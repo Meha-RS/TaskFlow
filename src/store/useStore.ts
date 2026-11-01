@@ -1,11 +1,11 @@
 import { create } from 'zustand';
-import type { Task } from '../types';
+import type { Task, UiTask } from '../types';
 
 interface StoreState {
-  tasks: Task[];
+  tasks: UiTask[];
   search: string;
   selectedColumn: string;
-  setTasks: (newTasks: Task[]) => void;
+  setTasks: (newTasks: UiTask[]) => void;
   setSearch: (newSearch: string) => void;
   setSelectedColumn: (columnId: string) => void;
 }

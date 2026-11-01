@@ -1,3 +1,4 @@
+import type { ColumnTitles } from '../types';
 import Column from "./Column";
 import { useStore } from '@/store/useStore';
 import type { Task, ColumnType } from '../types';
@@ -6,11 +7,17 @@ interface BoardProps {
   columns: ColumnType[];
 }
 
+
 function Board({ columns }: BoardProps){
     const tasks = useStore((state) => state.tasks);
     const search = useStore((state) => state.search);
     const selectedColumn = useStore((state) => state.selectedColumn);
-
+    const columnTitles: ColumnTitles = {
+        todo: 'Ожидание',
+        progress: 'В процессе',
+        done: 'Выполненные',
+    };
+    
     return(
         <div style={{ 
             display: 'flex', 
@@ -38,7 +45,7 @@ function Board({ columns }: BoardProps){
                 return (
                     <Column
                         key={column.id}
-                        title={column.title}
+                        title={columnTitles[column.id] || column.title}
                         tasks={columnTask}
                         search={isFilteringThisColumn ? search : ''}
                     />
