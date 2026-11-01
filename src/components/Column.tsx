@@ -1,4 +1,12 @@
-function Column({ title, tasks, search }) {
+import type { Task } from '../types';
+
+interface ColumnProps {
+  title: string;
+  tasks: Task[];
+  search: string;
+}
+
+function Column({ title, tasks, search }: ColumnProps) {
   return (
     <div style={{ 
         backgroundColor: '#1e1e24', 

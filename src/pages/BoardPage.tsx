@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import Board from '@components/Board';
 import Input from '@/shared/ui/Input/Input';
-import { fetchTasks } from '@api/task';
-import { useStore } from '@store/useStore';
+import { fetchTasks } from '@/api/task';
+import { useStore } from '@/store/useStore';
 
 function BoardPage() {
   const [columns] = useState([
@@ -12,7 +12,7 @@ function BoardPage() {
   ]);
 
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   
   const setTasks = useStore((state) => state.setTasks);
   const tasks = useStore((state) => state.tasks);
