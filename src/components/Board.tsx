@@ -1,7 +1,8 @@
 import type { ColumnTitles } from '../types';
-import Column from "./Column";
+import Column from "@components/Column";
 import { useStore } from '@/store/useStore';
 import type { Task, ColumnType } from '../types';
+import { filterTasks } from '@utils/taskUtils';
 
 interface BoardProps {
   columns: ColumnType[];
@@ -27,27 +28,14 @@ function Board({ columns }: BoardProps){
             alignItems: 'flex-start' 
         }}>
             {columns.map((column) =>{
-                let columnTask: Task[] = [];
-                if(column.id === 'todo'){
-                    columnTask = tasks.filter((t) => !t.completed);
-                } else if(column.id === 'done'){
-                    columnTask = tasks.filter((t) => t.completed);
-                }
-
-                const isFilteringThisColumn = search && (selectedColumn == 'all' || selectedColumn === column.id);
-
-                if(isFilteringThisColumn){
-                    columnTask = columnTask.filter((task) =>
-                    task.todo.toLowerCase().includes(search.toLowerCase())
-                );
-                }
+                const columnTask = filterTasks(tasks, search, selectedColumn, column.id);
 
                 return (
                     <Column
                         key={column.id}
                         title={columnTitles[column.id] || column.title}
                         tasks={columnTask}
-                        search={isFilteringThisColumn ? search : ''}
+                        search={search && (selectedColumn === 'all' || selectedColumn === column.id) ? search : ''}
                     />
                 );
             })}

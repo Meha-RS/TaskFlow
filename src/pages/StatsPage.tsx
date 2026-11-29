@@ -1,12 +1,10 @@
 import { useStore } from '@/store/useStore';
+import { calculateStats } from '@utils/taskUtils';
 
 function StatsPage() {
   const tasks = useStore((state) => state.tasks);
 
-  const total = tasks.length;
-  const done = tasks.filter(t => t.completed).length;
-  const todo = total - done;
-  const progress = total === 0 ? 0 : Math.round((done / total) * 100);
+  const { total, done, todo, progress } = calculateStats(tasks);
 
   return (
     <div style={{ padding: '20px', textAlign: 'center' }}>

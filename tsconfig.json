@@ -20,7 +20,8 @@
       "@shared/*": ["./src/shared/*"],
       "@api/*": ["./src/api/*"],
       "@store/*": ["./src/store/*"],
-      "@pages/*": ["./src/pages/*"]
+      "@pages/*": ["./src/pages/*"],
+      "@utils/*": ["./src/utils/*"],
     }
   },
   "include": ["src"]
