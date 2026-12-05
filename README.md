@@ -9,7 +9,7 @@
 - React (TypeScript)
 
 **Backend:**
-- NestJS (в будущем)
+- NestJS
 
 ## Тестирование
 В проекте настроены Unit-тесты (Jest) и E2E-тесты (Playwright).
