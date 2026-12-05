@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Board from '@components/Board';
 import Input from '@/shared/ui/Input/Input';
-import { fetchTasks, createTask } from '@/api/task';
+import { fetchTasks, createTask, deleteTask } from '@/api/task';
 import { useStore } from '@/store/useStore';
 import type { LoadState, Task } from '../types';
 
@@ -34,6 +34,13 @@ function BoardPage() {
       loadTasks();
     } catch (error) {
       console.error('Ошибка при создании задачи', error);
+    }
+  };
+
+  const handleDeleteTask = async (id: string) => {
+  if (confirm('Удалить задачу?')) {
+    await deleteTask(id);
+    loadTasks();
     }
   };
 
@@ -93,12 +100,7 @@ function BoardPage() {
           {loadState.status === 'loading' ? 'Загрузка...' : 'Обновить задачи'}
         </button>
       </div>
-
-      {loadState.status === 'error' && (
-        <p style={{ color: 'red', textAlign: 'center' }}>{loadState.message}</p>
-      )}
-
-      {loadState.status !== 'error' && <Board columns={columns} />}
+      {loadState.status !== 'error' && <Board columns={columns} onDeleteTask={handleDeleteTask} />}
     </div>
   );
 }

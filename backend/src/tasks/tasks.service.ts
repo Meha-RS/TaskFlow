@@ -19,4 +19,8 @@ export class TasksService {
     const newTask = new this.taskModel({ todo, completed: false });
     return newTask.save();
   }
+
+  async remove(id: string) {
+    return this.taskModel.findByIdAndDelete(id).exec();
+  }
 }

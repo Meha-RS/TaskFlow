@@ -4,9 +4,10 @@ interface ColumnProps {
   title: string;
   tasks: TaskPreview[];
   search: string;
+  onDeleteTask: (id: string) => void;
 }
 
-function Column({ title, tasks, search }: ColumnProps) {
+function Column({ title, tasks, search, onDeleteTask }: ColumnProps) {
   return (
     <div style={{ 
         backgroundColor: '#1e1e24', 
@@ -25,6 +26,7 @@ function Column({ title, tasks, search }: ColumnProps) {
           </p>
         ) : (
           tasks.map((task) => (
+            
             <div 
               key={task.id} 
               style={{ 
@@ -33,10 +35,19 @@ function Column({ title, tasks, search }: ColumnProps) {
                 borderRadius: '6px', 
                 color: '#ddd',
                 fontSize: '14px',
-                borderLeft: task.completed ? '4px solid #4caf50' : '4px solid #ff9800'
+                borderLeft: task.completed ? '4px solid #4caf50' : '4px solid #ff9800',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center'
               }}
             >
-              {task.todo}
+              <span>{task.todo}</span>
+              <button 
+              onClick={() => onDeleteTask(String(task.id))} 
+              style={{ marginLeft: '10px', color: 'red', cursor: 'pointer', background: 'transparent', border: 'none', fontSize: '16px' }}
+            >
+              ✕
+              </button>
             </div>
           ))
         )}

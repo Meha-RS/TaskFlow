@@ -6,10 +6,11 @@ import { filterTasks } from '@utils/taskUtils';
 
 interface BoardProps {
   columns: ColumnType[];
+  onDeleteTask: (id: string) => void;
 }
 
 
-function Board({ columns }: BoardProps){
+function Board({ columns, onDeleteTask }: BoardProps) {
     const tasks = useStore((state) => state.tasks);
     const search = useStore((state) => state.search);
     const selectedColumn = useStore((state) => state.selectedColumn);
@@ -36,6 +37,7 @@ function Board({ columns }: BoardProps){
                         title={columnTitles[column.id] || column.title}
                         tasks={columnTask}
                         search={search && (selectedColumn === 'all' || selectedColumn === column.id) ? search : ''}
+                        onDeleteTask={onDeleteTask}
                     />
                 );
             })}

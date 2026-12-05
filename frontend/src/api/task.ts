@@ -2,8 +2,13 @@ import { httpGet } from './client';
 import type { Task } from '../types';
 
 export async function fetchTasks(): Promise<Task[]> {
-  const data = await httpGet('/tasks');
-  return data as Task[];
+  const data: any = await httpGet('/tasks');
+  
+  const formattedTasks = data.map((task: any) => ({
+    ...task,
+    id: task._id,
+  }));
+  return formattedTasks as Task[];
 }
 
 export async function createTask(todo: string): Promise<Task> {
@@ -13,4 +18,10 @@ export async function createTask(todo: string): Promise<Task> {
     body: JSON.stringify({ todo }),
   });
   return response.json();
+}
+
+export async function deleteTask(id: string): Promise<void> {
+  await fetch(`http://localhost:3000/tasks/${id}`, {
+    method: 'DELETE',
+  });
 }
