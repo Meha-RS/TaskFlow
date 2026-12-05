@@ -1,0 +1,22 @@
+import { Controller, Get, Param, Post, Body } from '@nestjs/common';
+import { TasksService } from './tasks.service';
+
+@Controller('tasks')
+export class TasksController {
+  constructor(private readonly tasksService: TasksService) {}
+
+  @Get()
+  findAll() {
+    return this.tasksService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.tasksService.findOne(id);
+  }
+
+  @Post()
+  create(@Body() createTaskDto: { todo: string }) {
+    return this.tasksService.create(createTaskDto.todo);
+  }
+}
