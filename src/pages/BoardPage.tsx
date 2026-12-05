@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Board from '@components/Board';
 import Input from '@/shared/ui/Input/Input';
-import { fetchTasks } from '@/api/task';
+import { fetchTasks, createTask } from '@/api/task';
 import { useStore } from '@/store/useStore';
 import type { LoadState, Task } from '../types';
 
@@ -21,6 +21,21 @@ function BoardPage() {
   const setSearch = useStore((state) => state.setSearch);
   const selectedColumn = useStore((state) => state.selectedColumn);
   const setSelectedColumn = useStore((state) => state.setSelectedColumn);
+
+  const [newTaskTitle, setNewTaskTitle] = useState('');
+
+  const handleAddTask = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTaskTitle.trim()) return;
+    
+    try {
+      await createTask(newTaskTitle);
+      setNewTaskTitle('');
+      loadTasks();
+    } catch (error) {
+      console.error('Ошибка при создании задачи', error);
+    }
+  };
 
   const loadTasks = async () => {
     setLoadState({ status: 'loading' });
@@ -42,6 +57,19 @@ function BoardPage() {
 
   return (
     <div>
+      <form onSubmit={handleAddTask} style={{ display: 'flex', gap: '10px', justifyContent: 'center', margin: '20px 0' }}>
+        <input 
+          type="text" 
+          value={newTaskTitle} 
+          onChange={(e) => setNewTaskTitle(e.target.value)} 
+          placeholder="Новая задача..."
+          style={{ padding: '8px', borderRadius: '4px', border: '1px solid #555', backgroundColor: '#2d2d35', color: 'white' }}
+        />
+        <button type="submit" style={{ padding: '8px 16px', cursor: 'pointer' }}>
+          Добавить
+        </button>
+      </form>
+
       <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', marginBottom: '20px' }}>
         <Input
           value={search}

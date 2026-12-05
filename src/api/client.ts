@@ -1,4 +1,4 @@
-const BASE_URL = 'https://dummyjson.com';
+const BASE_URL = 'http://localhost:3000';
 
 export async function httpGet(path: string): Promise<unknown> {
   const response = await fetch(`${BASE_URL}${path}`);
