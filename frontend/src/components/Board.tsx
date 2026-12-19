@@ -7,10 +7,11 @@ import { filterTasks } from '@utils/taskUtils';
 interface BoardProps {
   columns: ColumnType[];
   onDeleteTask: (id: string) => void;
+  onToggleTask: (id: string, currentStatus: boolean) => void;
 }
 
 
-function Board({ columns, onDeleteTask }: BoardProps) {
+function Board({ columns, onDeleteTask, onToggleTask }: BoardProps) {
     const tasks = useStore((state) => state.tasks);
     const search = useStore((state) => state.search);
     const selectedColumn = useStore((state) => state.selectedColumn);
@@ -38,6 +39,7 @@ function Board({ columns, onDeleteTask }: BoardProps) {
                         tasks={columnTask}
                         search={search && (selectedColumn === 'all' || selectedColumn === column.id) ? search : ''}
                         onDeleteTask={onDeleteTask}
+                        onToggleTask={onToggleTask}
                     />
                 );
             })}

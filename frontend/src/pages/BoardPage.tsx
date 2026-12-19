@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Board from '@components/Board';
 import Input from '@/shared/ui/Input/Input';
-import { fetchTasks, createTask, deleteTask } from '@/api/task';
+import { fetchTasks, createTask, deleteTask, updateTask } from '@/api/task';
 import { useStore } from '@/store/useStore';
 import type { LoadState, Task } from '../types';
 
@@ -27,7 +27,6 @@ function BoardPage() {
   const handleAddTask = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTaskTitle.trim()) return;
-    
     try {
       await createTask(newTaskTitle);
       setNewTaskTitle('');
@@ -42,6 +41,11 @@ function BoardPage() {
     await deleteTask(id);
     loadTasks();
     }
+  };
+
+  const handleToggleTask = async (id: string, currentStatus: boolean) => {
+    await updateTask(id, { completed: !currentStatus });
+    loadTasks();
   };
 
   const loadTasks = async () => {
@@ -100,7 +104,7 @@ function BoardPage() {
           {loadState.status === 'loading' ? 'Загрузка...' : 'Обновить задачи'}
         </button>
       </div>
-      {loadState.status !== 'error' && <Board columns={columns} onDeleteTask={handleDeleteTask} />}
+      {loadState.status !== 'error' && <Board columns={columns} onDeleteTask={handleDeleteTask} onToggleTask={handleToggleTask} />}
     </div>
   );
 }

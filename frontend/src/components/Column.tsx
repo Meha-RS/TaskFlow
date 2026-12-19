@@ -5,9 +5,10 @@ interface ColumnProps {
   tasks: TaskPreview[];
   search: string;
   onDeleteTask: (id: string) => void;
+  onToggleTask: (id: string, currentStatus: boolean) => void;
 }
 
-function Column({ title, tasks, search, onDeleteTask }: ColumnProps) {
+function Column({ title, tasks, search, onDeleteTask, onToggleTask }: ColumnProps) {
   return (
     <div style={{ 
         backgroundColor: '#1e1e24', 
@@ -40,10 +41,14 @@ function Column({ title, tasks, search, onDeleteTask }: ColumnProps) {
                 justifyContent: 'space-between',
                 alignItems: 'center'
               }}
+              onClick={() => onToggleTask(String(task.id), task.completed)}
             >
               <span>{task.todo}</span>
               <button 
-              onClick={() => onDeleteTask(String(task.id))} 
+              onClick={(e) => {
+                e.stopPropagation();
+                onDeleteTask(String(task.id));
+              }} 
               style={{ marginLeft: '10px', color: 'red', cursor: 'pointer', background: 'transparent', border: 'none', fontSize: '16px' }}
             >
               ✕

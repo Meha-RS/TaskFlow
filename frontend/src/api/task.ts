@@ -25,3 +25,11 @@ export async function deleteTask(id: string): Promise<void> {
     method: 'DELETE',
   });
 }
+
+export async function updateTask(id: string, data: { completed?: boolean; todo?: string }): Promise<void> {
+  await fetch(`http://localhost:3000/tasks/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+}
